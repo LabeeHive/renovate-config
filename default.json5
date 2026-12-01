@@ -38,10 +38,11 @@
 
     // https://docs.renovatebot.com/key-concepts/minimum-release-age/
     // config:best-practices only ages npm (security:minimumReleaseAgeNpm,
-    // 3 days). This gives version updates in every other ecosystem the same
-    // cooldown before automerge; they would otherwise be automerged with no
-    // cooldown at all. PRs still open immediately (prCreation=immediate); the
-    // cooldown only holds the renovate/stability-days check pending.
+    // 3 days). This gives version updates in every ecosystem, npm included,
+    // a 7-day cooldown before automerge; other ecosystems would otherwise be
+    // automerged with no cooldown at all. PRs still open immediately
+    // (prCreation=immediate); the cooldown only holds the
+    // renovate/stability-days check pending.
     //
     // Scoped to version updates on purpose. The other update types carry no
     // usable release timestamp (lockFileMaintenance, pin, replacement, bump,
@@ -52,13 +53,10 @@
     //   https://github.com/renovatebot/renovate/issues/45236
     //
     // This mirrors the carve-outs Renovate's own security:minimumReleaseAge*
-    // presets apply to npm. matchDatasources negation is documented under
-    // https://docs.renovatebot.com/string-pattern-matching/#negative-matching
-    // and a rule with no datasource (lockFileMaintenance) never matches it.
+    // presets apply to npm.
     {
-      matchDatasources: ["!npm"],
       matchUpdateTypes: ["major", "minor", "patch"],
-      minimumReleaseAge: "3 days",
+      minimumReleaseAge: "7 days",
     },
 
     {
@@ -74,5 +72,9 @@
 
   lockFileMaintenance: {
     enabled: false,
+  },
+
+  npm: {
+    minimumReleaseAgePackageManager: "7 days",
   },
 }
